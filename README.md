@@ -4,9 +4,6 @@ A RESTful API for the CourseMaster E-learning platform built with Node.js, Expre
 
 Video Link: https://drive.google.com/file/d/1vjMrBxr0-7xqjxMX2EBEBw30D_av1pOu/view
 
-Admin email: admin@coursemaster.com
-Pass: admin123
-
 ## Project Name & Description
 
 **CourseMaster Backend** provides a comprehensive RESTful API for managing an E-learning platform. It handles authentication, course management, enrollments, assignments, quizzes, and administrative operations. The backend is built with Node.js and Express.js, using MongoDB for data storage and JWT for authentication.
@@ -372,7 +369,7 @@ Admins can be created in two ways:
    - Set `ADMIN_REGISTRATION_KEY` in your `.env` file
    - During registration, provide the admin key in the registration form
    - If the key matches, the user will be created as "admin"
-   - If the key is invalid or missing, registration will fail or create a student account
+   - If the key is invalid or missing, admin registration will fail
 
 2. **Manual Database Method**:
    - Create admin users directly in the database

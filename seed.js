@@ -11,6 +11,13 @@ const AssignmentSubmission = require("./src/models/AssignmentSubmission");
 
 const seedDatabase = async () => {
   try {
+    const uri = process.env.MONGODB_URI || process.env.MONGO_URI || "";
+    if (!/^mongodb:\/\/(localhost|127\.0\.0\.1|\[::1\])(?=[:/])/.test(uri)) {
+      throw new Error("Seeding is restricted to a local MongoDB instance");
+    }
+    if (!process.env.SEED_ADMIN_EMAIL || !process.env.SEED_ADMIN_PASSWORD || !process.env.SEED_STUDENT_PASSWORD) {
+      throw new Error("SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD, and SEED_STUDENT_PASSWORD are required");
+    }
     console.log("Connecting to Database...");
     await connectDB();
 
@@ -22,12 +29,12 @@ const seedDatabase = async () => {
     await AssignmentSubmission.deleteMany({});
 
     console.log("Seeding Users...");
-    const hashedPassword = await bcrypt.hash("admin123", 10);
-    const studentPassword = await bcrypt.hash("student123", 10);
+    const hashedPassword = await bcrypt.hash(process.env.SEED_ADMIN_PASSWORD, 10);
+    const studentPassword = await bcrypt.hash(process.env.SEED_STUDENT_PASSWORD, 10);
 
     const adminUser = await User.create({
       name: "Super Admin",
-      email: process.env.ADMIN_EMAIL || "admin@coursemaster.com",
+      email: process.env.SEED_ADMIN_EMAIL,
       passwordHash: hashedPassword,
       role: "admin",
     });
@@ -244,11 +251,9 @@ const seedDatabase = async () => {
     console.log("-----------------------------------------");
     console.log("Admin Account:");
     console.log(`Email: ${adminUser.email}`);
-    console.log("Password: admin123");
     console.log("-----------------------------------------");
     console.log("Student Account:");
     console.log(`Email: ${student1.email}`);
-    console.log("Password: student123");
     console.log("-----------------------------------------");
 
     process.exit(0);
